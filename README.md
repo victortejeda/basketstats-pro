@@ -23,20 +23,25 @@ Plataforma de análisis y seguimiento de estadísticas globales de baloncesto. M
 
 ```
 basketstast1/
-├── index.html          # Página principal (173 líneas)
-├── style.css           # Estilos y diseño responsive (510 líneas)
-├── script.js           # Lógica: datos, filtros, ordenamiento (437 líneas)
-├── README.md           # Este archivo
-└── .vscode/            # Configuración del editor
+├── server.js             # Servidor Express (punto de entrada)
+├── package.json          # Dependencias y scripts de inicio
+├── public/               # Archivos estáticos
+│   ├── index.html        # Página principal
+│   ├── style.css         # Estilos y diseño responsive
+│   └── script.js         # Lógica: datos, filtros, ordenamiento
+├── README.md             # Este archivo
+└── .vscode/              # Configuración del editor
 ```
 
 ### Archivos principales
 
 | Archivo | Responsabilidad |
 |---------|----------------|
-| `index.html` | Estructura semántica HTML5. Hero section, toolbar de filtros, tabla de datos y footer con fuentes. Usa **Lucide Icons** y **Google Fonts** (Fira Sans / Fira Code). |
-| `style.css` | Variables CSS custom, diseño responsive, paleta deportiva azul/naranja, badges por liga, animaciones de entrada, y estados hover/focus accesibles. |
-| `script.js` | Array de 180 jugadores (30 por liga × 6 ligas). Motor de búsqueda inteligente con parser que detecta ligas, posiciones y rangos numéricos (`pts > 20`, `reb < 5`). Sistema de ordenamiento multi-columna. |
+| `server.js` | Servidor Node.js con Express. Sirve archivos estáticos desde `public/`. Puerto configurable vía variable de entorno `PORT`. |
+| `package.json` | Dependencias (`express`) y script de inicio (`npm start`). |
+| `public/index.html` | Estructura semántica HTML5. Hero section, toolbar de filtros, tabla de datos y footer con fuentes. Usa **Lucide Icons** y **Google Fonts** (Fira Sans / Fira Code). |
+| `public/style.css` | Variables CSS custom, diseño responsive, paleta deportiva azul/naranja, badges por liga, animaciones de entrada, y estados hover/focus accesibles. |
+| `public/script.js` | Array de 180 jugadores (30 por liga × 6 ligas). Motor de búsqueda inteligente con parser que detecta ligas, posiciones y rangos numéricos (`pts > 20`, `reb < 5`). Sistema de ordenamiento multi-columna. |
 
 ---
 
@@ -47,8 +52,15 @@ basketstast1/
 | **HTML5** | Estructura semántica |
 | **CSS3** | Custom Properties, Grid, Flexbox, animaciones |
 | **JavaScript** (Vanilla) | Lógica de datos y DOM, sin frameworks |
+| **Node.js + Express** | Servidor web para producción y Render |
 | **Lucide Icons** | Iconografía SVG vía CDN |
 | **Google Fonts** | Fira Sans + Fira Code |
+
+### Dependencias
+
+```bash
+npm install   # Instala Express
+```
 
 ### Dependencias externas (CDN)
 
@@ -57,95 +69,88 @@ https://unpkg.com/lucide@latest     → Iconos
 https://fonts.googleapis.com/...    → Tipografías
 ```
 
-> **No se requieren dependencias locales ni `npm install`.** Todo se carga desde CDN.
-
 ---
 
 ## 🚀 Cómo ejecutar localmente
 
-### Opción 1: Abrir directamente
-
 ```bash
-# Simplemente abre el archivo en el navegador
-open index.html                # macOS
-xdg-open index.html            # Linux
-start index.html               # Windows
+# 1. Instalar dependencias
+npm install
+
+# 2. Iniciar el servidor
+npm start
+
+# 3. Abrir en el navegador
+# http://localhost:3000
 ```
 
-### Opción 2: Servidor local (recomendado)
-
-```bash
-# Con Python (viene preinstalado en macOS/Linux)
-python3 -m http.server 8080
-# Abrir: http://localhost:8080
-
-# Con Node.js
-npx serve .
-# Abrir: http://localhost:3000
-
-# Con VS Code
-# Instalar extensión "Live Server" → clic derecho en index.html → "Open with Live Server"
-```
+El servidor usa el puerto definido en la variable de entorno `PORT`, o `3000` por defecto.
 
 ---
 
-## 🌐 Despliegue (Deploy)
+## 🌐 Despliegue en Render
 
-### GitHub Pages (gratis)
+### Paso a paso
 
-1. **Pushear el código** a GitHub (ver sección más abajo)
-2. Ir a **Settings → Pages** en el repositorio
-3. En "Source" seleccionar: **Deploy from a branch**
-4. Branch: `main` / Folder: `/ (root)`
-5. Clic en **Save**
-6. En ~1 minuto estará disponible en:
+1. **Crear cuenta** en [render.com](https://render.com) (gratis)
+2. Clic en **"New" → "Web Service"**
+3. **Conectar repositorio** de GitHub: `LeonelAc/basketstast1`
+4. **Configurar el servicio:**
+
+| Campo | Valor |
+|-------|-------|
+| **Name** | `basketstats-pro` |
+| **Region** | Oregon (US West) |
+| **Branch** | `main` |
+| **Runtime** | `Node` |
+| **Build Command** | `npm install` |
+| **Start Command** | `node server.js` |
+| **Plan** | Free |
+
+5. Clic en **"Deploy Web Service"**
+6. Esperar a que termine el deploy (~1-2 minutos)
+7. Acceder a la URL pública generada por Render:
    ```
-   https://leonelac.github.io/basketstast1/
+   https://basketstats-pro.onrender.com
    ```
 
-### Vercel
+### Variables de entorno (Render las configura automáticamente)
 
-```bash
-# Instalar Vercel CLI
-npm i -g vercel
+| Variable | Valor | Descripción |
+|----------|-------|-------------|
+| `PORT` | *(automático)* | Render asigna el puerto automáticamente |
 
-# Desplegar
-vercel
+### Actualizaciones automáticas
 
-# Seguir las instrucciones del CLI
-# URL de producción: https://basketstast1.vercel.app
-```
-
-### Netlify
-
-```bash
-# Instalar Netlify CLI
-npm i -g netlify-cli
-
-# Desplegar
-netlify deploy --prod --dir .
-
-# O simplemente arrastra la carpeta en https://app.netlify.com/drop
-```
-
-### Cloudflare Pages
-
-1. Conectar repositorio en [Cloudflare Pages](https://pages.cloudflare.com/)
-2. Build command: *(dejar vacío)*
-3. Output directory: `/`
-4. Deploy
+Cada vez que hagas `git push origin main`, Render re-despliega automáticamente.
 
 ---
 
 ## 📋 Logs y depuración
+
+### Logs en Render
+
+1. Ir al **Dashboard de Render** → seleccionar el servicio
+2. Clic en la pestaña **"Logs"**
+3. Ver en tiempo real los logs del servidor:
+   ```
+   BasketStats Pro corriendo en http://localhost:PORT
+   ```
+4. Los errores (500, 404, crash) aparecen aquí con stack trace
+
+### Logs en local
+
+```bash
+# Iniciar servidor y ver logs en terminal
+npm start
+# Output: BasketStats Pro corriendo en http://localhost:3000
+```
 
 ### Consola del navegador
 
 ```
 F12 → Console (o Cmd+Option+J en macOS)
 ```
-
-Los logs disponibles en la app:
 
 | Evento | Cómo verificarlo |
 |--------|-----------------|
@@ -154,24 +159,17 @@ Los logs disponibles en la app:
 | Errores de iconos | Revisar si Lucide carga correctamente en la consola |
 | Conteo de resultados | El contador "X resultados encontrados" se actualiza en tiempo real |
 
-### Depuración en VS Code
-
-1. Abrir el proyecto en VS Code
-2. Instalar extensión **"Live Server"**
-3. `F5` o `Run → Start Debugging`
-4. Seleccionar **"Chrome"** como entorno
-5. Usar breakpoints en `script.js` directamente desde VS Code
-
 ### Network tab (rendimiento)
 
 ```
 F12 → Network → Recargar la página
 ```
 
-Verificar que solo cargan 3 recursos externos:
+Verificar que cargan correctamente:
 - `lucide` (iconos)
 - `Fira Sans` (fuente)
 - `Fira Code` (fuente mono)
+- `script.js`, `style.css` (archivos locales)
 
 ---
 
