@@ -27,10 +27,6 @@ basketstast1/
 ├── style.css           # Estilos y diseño responsive (510 líneas)
 ├── script.js           # Lógica: datos, filtros, ordenamiento (437 líneas)
 ├── README.md           # Este archivo
-├── skills-lock.json    # Lock de skills instaladas
-├── .agents/            # Skills de IA (ui-ux-pro-max)
-│   └── skills/
-│       └── ui-ux-pro-max/
 └── .vscode/            # Configuración del editor
 ```
 
