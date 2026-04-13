@@ -3,148 +3,171 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BasketStast - Estadísticas Globales de Baloncesto</title>
+    <title>BasketStats - Analítica Global de Baloncesto</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Fira+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <div class="page-bg" aria-hidden="true">
         <div class="page-bg-gradient"></div>
-        <svg class="page-bg-waves" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-            <defs>
-                <linearGradient id="waveA" x1="0%" y1="0%" x2="100%" y2="0%">
-                    <stop offset="0%" stop-color="#bfdbfe" stop-opacity="0.55"/>
-                    <stop offset="50%" stop-color="#93c5fd" stop-opacity="0.35"/>
-                    <stop offset="100%" stop-color="#60a5fa" stop-opacity="0.25"/>
-                </linearGradient>
-                <linearGradient id="waveB" x1="0%" y1="0%" x2="0%" y2="100%">
-                    <stop offset="0%" stop-color="#dbeafe" stop-opacity="0.5"/>
-                    <stop offset="100%" stop-color="#eff6ff" stop-opacity="0"/>
-                </linearGradient>
-            </defs>
-            <path fill="url(#waveA)" d="M0,380 C280,320 420,460 720,400 C980,350 1180,420 1440,360 L1440,900 L0,900 Z"/>
-            <path fill="url(#waveB)" d="M0,480 C360,420 540,560 900,500 C1080,470 1260,520 1440,480 L1440,900 L0,900 Z"/>
-            <path fill="#ffffff" fill-opacity="0.12" d="M0,560 C320,500 640,640 980,580 C1180,540 1320,580 1440,560 L1440,900 L0,900 Z"/>
-        </svg>
     </div>
+
     <div class="page-shell">
         <main class="container" id="main">
-        <header class="hero">
-            <div class="hero-badge">180 jugadores · 30 por liga · Demo</div>
-            <h1><span class="hero-icon" aria-hidden="true">🏀</span> BasketStast</h1>
-            <p class="hero-tagline">Estadísticas globales en vivo en tu navegador</p>
-            <p class="hero-leagues">NBA · Euroliga · ACB · BSL Turca · VTB United · LNB Pro A</p>
-        </header>
+            <header class="hero">
+                <div class="hero-content">
+                    <div class="hero-badge">
+                        <i data-lucide="activity" class="icon-sm"></i>
+                        <span>180 Jugadores · Temporada 2024-25</span>
+                    </div>
+                    <h1>BasketStats <span class="highlight">Pro</span></h1>
+                    <p class="hero-tagline">Plataforma de análisis y seguimiento de estadísticas globales</p>
+                </div>
+                <div class="stats-overview">
+                    <div class="stat-card">
+                        <span class="stat-label">Ligas</span>
+                        <span class="stat-value">6</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-label">Jugadores</span>
+                        <span class="stat-value">180</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-label">Actualización</span>
+                        <span class="stat-value">Demo</span>
+                    </div>
+                </div>
+            </header>
 
-        <div class="toolbar">
-            <div class="controls">
-                <select id="leagueFilter" class="league-select" title="Filtrar por competición">
-                    <option value="all">Todas las ligas</option>
-                    <option value="NBA">NBA (EE.UU.)</option>
-                    <option value="Euroliga">Euroliga</option>
-                    <option value="ACB">Liga ACB (España)</option>
-                    <option value="BSL">BSL (Turquía)</option>
-                    <option value="VTB">VTB United League (Rusia)</option>
-                    <option value="LNB Pro A">LNB Pro A (Francia)</option>
-                </select>
-                <input type="search" id="searchInput" placeholder="Buscar jugador o equipo…" class="search-box" autocomplete="off">
-                <button type="button" id="resetFilter" class="btn">Limpiar filtros</button>
+            <section class="filter-section">
+                <div class="toolbar">
+                    <div class="search-wrapper">
+                        <i data-lucide="search" class="search-icon"></i>
+                        <input type="search" id="searchInput" placeholder="Busca por nombre, liga (nba), posición (base) o rango (pts > 20)..." class="search-box" autocomplete="off">
+                        <div class="search-hint" id="searchHint">
+                            <span class="hint-label">Tips:</span>
+                            <code class="hint-code">nba</code>
+                            <code class="hint-code">base</code>
+                            <code class="hint-code">pts > 25</code>
+                            <code class="hint-code">reb < 5</code>
+                        </div>
+                    </div>
+                    <div class="controls">
+                        <select id="leagueFilter" class="league-select" title="Filtrar por competición">
+                            <option value="all">Todas las ligas</option>
+                            <option value="NBA">NBA (EE.UU.)</option>
+                            <option value="Euroliga">Euroliga</option>
+                            <option value="ACB">Liga ACB (España)</option>
+                            <option value="BSL">BSL (Turquía)</option>
+                            <option value="VTB">VTB United League (Rusia)</option>
+                            <option value="LNB Pro A">LNB Pro A (Francia)</option>
+                        </select>
+                        <button type="button" id="resetFilter" class="btn btn-secondary">
+                            <i data-lucide="rotate-ccw" class="icon-sm"></i>
+                            <span>Limpiar</span>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="active-filters" id="activeFilters">
+                    <!-- Los chips de filtros activos se insertarán aquí -->
+                </div>
+
+                <div class="results-meta" id="resultsMeta" aria-live="polite">
+                    <div class="results-left">
+                        <span class="results-count"><strong id="rowVisible">180</strong> resultados encontrados</span>
+                    </div>
+                    <div class="results-right">
+                        <span class="results-hint"><i data-lucide="mouse-pointer-2" class="icon-xs"></i> Clic en cabecera para ordenar</span>
+                    </div>
+                </div>
+            </section>
+
+            <div class="table-container">
+                <div class="table-wrapper">
+                    <table id="statsTable">
+                        <thead>
+                            <tr>
+                                <th data-sort="nombre">
+                                    <div class="th-content">
+                                        <span>Jugador</span>
+                                        <i data-lucide="chevrons-up-down" class="sort-icon"></i>
+                                    </div>
+                                </th>
+                                <th data-sort="equipo">
+                                    <div class="th-content">
+                                        <span>Equipo</span>
+                                        <i data-lucide="chevrons-up-down" class="sort-icon"></i>
+                                    </div>
+                                </th>
+                                <th data-sort="liga">
+                                    <div class="th-content">
+                                        <span>Liga</span>
+                                        <i data-lucide="chevrons-up-down" class="sort-icon"></i>
+                                    </div>
+                                </th>
+                                <th data-sort="posicion">
+                                    <div class="th-content">
+                                        <span>Posición</span>
+                                        <i data-lucide="chevrons-up-down" class="sort-icon"></i>
+                                    </div>
+                                </th>
+                                <th data-sort="pts" class="th-stat">
+                                    <div class="th-content">
+                                        <span>PTS</span>
+                                        <i data-lucide="chevrons-up-down" class="sort-icon"></i>
+                                    </div>
+                                </th>
+                                <th data-sort="reb" class="th-stat">
+                                    <div class="th-content">
+                                        <span>REB</span>
+                                        <i data-lucide="chevrons-up-down" class="sort-icon"></i>
+                                    </div>
+                                </th>
+                                <th data-sort="ast" class="th-stat">
+                                    <div class="th-content">
+                                        <span>AST</span>
+                                        <i data-lucide="chevrons-up-down" class="sort-icon"></i>
+                                    </div>
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody id="tableBody">
+                            <!-- Los datos se cargan con JS -->
+                        </tbody>
+                    </table>
+                </div>
             </div>
-            <div class="results-meta" id="resultsMeta" aria-live="polite">
-                <span class="results-count"><strong id="rowVisible">180</strong> jugadores</span>
-                <span class="results-hint">Ordena tocando las columnas</span>
-            </div>
-        </div>
 
-        <div class="table-wrapper">
-            <table id="statsTable">
-                <thead>
-                    <tr>
-                        <th data-sort="nombre"><span class="th-label">Jugador</span><span class="th-sort" aria-hidden="true"></span></th>
-                        <th data-sort="equipo"><span class="th-label">Equipo</span><span class="th-sort" aria-hidden="true"></span></th>
-                        <th data-sort="liga"><span class="th-label">Liga</span><span class="th-sort" aria-hidden="true"></span></th>
-                        <th data-sort="posicion"><span class="th-label">Posición</span><span class="th-sort" aria-hidden="true"></span></th>
-                        <th data-sort="pts" class="th-stat"><span class="th-label">PTS</span><span class="th-sort" aria-hidden="true"></span></th>
-                        <th data-sort="reb" class="th-stat"><span class="th-label">REB</span><span class="th-sort" aria-hidden="true"></span></th>
-                        <th data-sort="ast" class="th-stat"><span class="th-label">AST</span><span class="th-sort" aria-hidden="true"></span></th>
-                    </tr>
-                </thead>
-                <tbody id="tableBody">
-                    <!-- Los datos se cargan con JS -->
-                </tbody>
-            </table>
-        </div>
-
-        <details class="sources">
-            <summary>Fuentes recomendadas para datos oficiales</summary>
-            <p class="sources-intro">Los números de la tabla son <strong>demostrativos</strong>. Para veracidad y citas en tu informe, consulta las fuentes oficiales o especializadas siguientes (temporada <strong>2024-25</strong> recomendada por estabilidad de datos).</p>
-
-            <div class="sources-grid">
-                <section class="sources-block">
-                    <h3>NBA</h3>
-                    <ul>
-                        <li><a href="https://www.basketball-reference.com/" target="_blank" rel="noopener noreferrer">Basketball-Reference.com</a> — estadísticas históricas y avanzadas.</li>
-                        <li><a href="https://www.nba.com/stats" target="_blank" rel="noopener noreferrer">NBA.com Stats</a> — fuente oficial de la liga.</li>
-                        <li><a href="https://basketball.realgm.com/" target="_blank" rel="noopener noreferrer">RealGM</a> y <a href="https://www.espn.com/nba/stats" target="_blank" rel="noopener noreferrer">ESPN</a> — alternativas con buen desglose.</li>
-                    </ul>
-                </section>
-                <section class="sources-block">
-                    <h3>Euroliga</h3>
-                    <ul>
-                        <li><a href="https://www.euroleaguebasketball.net/euroleague/" target="_blank" rel="noopener noreferrer">Euroleague Basketball</a> — web oficial.</li>
-                        <li><a href="https://www.proballers.com/" target="_blank" rel="noopener noreferrer">Proballers</a>, <a href="https://basketball.realgm.com/international/euroleague" target="_blank" rel="noopener noreferrer">RealGM</a>, <a href="https://www.365scores.com/es/basketball" target="_blank" rel="noopener noreferrer">365scores</a>.</li>
-                    </ul>
-                </section>
-                <section class="sources-block">
-                    <h3>Liga ACB (España)</h3>
-                    <ul>
-                        <li><a href="https://www.acb.com/" target="_blank" rel="noopener noreferrer">ACB.com</a> — fuente oficial en España.</li>
-                        <li><a href="https://www.proballers.com/" target="_blank" rel="noopener noreferrer">Proballers</a>, <a href="https://www.365scores.com/es/basketball" target="_blank" rel="noopener noreferrer">365scores</a>.</li>
-                        <li>Wikipedia: páginas de temporada (resumen de líderes al final de artículo).</li>
-                    </ul>
-                </section>
-                <section class="sources-block">
-                    <h3>BSL (Turquía)</h3>
-                    <ul>
-                        <li><a href="https://www.proballers.com/" target="_blank" rel="noopener noreferrer">Proballers</a>, <a href="https://basketball.realgm.com/" target="_blank" rel="noopener noreferrer">RealGM</a>.</li>
-                        <li><a href="https://scoutbasketball.com/" target="_blank" rel="noopener noreferrer">Scoutbasketball</a>, <a href="https://www.eurobasket.com/" target="_blank" rel="noopener noreferrer">Eurobasket</a>.</li>
-                    </ul>
-                </section>
-                <section class="sources-block">
-                    <h3>VTB United League</h3>
-                    <ul>
-                        <li><a href="https://basketball.realgm.com/" target="_blank" rel="noopener noreferrer">RealGM</a>, <a href="https://www.proballers.com/" target="_blank" rel="noopener noreferrer">Proballers</a>.</li>
-                        <li><a href="https://www.eurobasket.com/" target="_blank" rel="noopener noreferrer">Eurobasket</a>, <a href="https://scoutbasketball.com/" target="_blank" rel="noopener noreferrer">Scoutbasketball</a>.</li>
-                    </ul>
-                </section>
-                <section class="sources-block">
-                    <h3>LNB Pro A (Francia)</h3>
-                    <ul>
-                        <li><a href="https://www.basketball-reference.com/international/france-lnb-pro-a/2025.html" target="_blank" rel="noopener noreferrer">Basketball-Reference</a> — temporada 2024-25 (Betclic Élite) y estadísticas de jugadores.</li>
-                        <li><a href="https://scoutbasketball.com/" target="_blank" rel="noopener noreferrer">Scoutbasketball</a>, <a href="https://www.proballers.com/" target="_blank" rel="noopener noreferrer">Proballers</a>.</li>
-                        <li>Wikipedia: temporada (resumen de líderes).</li>
-                    </ul>
-                </section>
-                <section class="sources-block sources-block-wide">
-                    <h3>APIs y herramientas adicionales</h3>
-                    <ul>
-                        <li><a href="https://www.api-basketball.com/" target="_blank" rel="noopener noreferrer">API-Basketball</a> — muchas competiciones por API.</li>
-                        <li><a href="https://isportsapi.com/" target="_blank" rel="noopener noreferrer">iSports API</a> — otra opción amplia para integraciones.</li>
-                        <li><a href="https://rapidapi.com/search/basketball" target="_blank" rel="noopener noreferrer">RapidAPI</a> — marketplace con APIs de baloncesto (incluye planes gratuitos limitados).</li>
-                        <li>Investigación reproducible: paquete <a href="https://cran.r-project.org/package=BAwiR" target="_blank" rel="noopener noreferrer">BAwiR</a> (R) para extracción orientada a webs oficiales (uso responsable y respetando términos del sitio).</li>
-                    </ul>
-                </section>
-            </div>
-        </details>
-
-        <div class="footer">
-            <p><strong>Datos de la tabla:</strong> 180 jugadores (30 por cada una de las 6 ligas) con promedios <strong>simulados u orientativos</strong> (PTS / REB / AST); fines demostrativos. No sustituyen estadísticas certificadas por federaciones o ligas.</p>
-            <p class="footer-note"><strong>Atribución:</strong> en tu memoria o PDF, cita las fuentes reales que uses (por ejemplo NBA.com, ACB.com, Euroleague) y deja claro que esta demo no enlaza en vivo con esas bases de datos.</p>
-        </div>
+            <footer class="sources-footer">
+                <details class="sources">
+                    <summary>
+                        <i data-lucide="info" class="icon-sm"></i>
+                        <span>Fuentes de datos y metodología</span>
+                    </summary>
+                    <div class="sources-content">
+                        <p class="sources-intro">Los datos mostrados son promedios simulados basados en el rendimiento real de la temporada 2024-25. Para datos oficiales en tiempo real, se recomienda consultar:</p>
+                        <div class="sources-grid">
+                            <a href="https://www.nba.com/stats" target="_blank" class="source-link">NBA Stats</a>
+                            <a href="https://www.euroleaguebasketball.net/" target="_blank" class="source-link">Euroleague</a>
+                            <a href="https://www.acb.com/" target="_blank" class="source-link">Liga ACB</a>
+                            <a href="https://www.proballers.com/" target="_blank" class="source-link">Proballers</a>
+                        </div>
+                    </div>
+                </details>
+                <div class="footer-legal">
+                    <p>&copy; 2026 BasketStats Pro. Demo analítica con fines educativos.</p>
+                </div>
+            </footer>
         </main>
     </div>
     <script src="script.js"></script>
+    <script>
+        // Inicializar iconos de Lucide
+        lucide.createIcons();
+    </script>
 </body>
 </html>
