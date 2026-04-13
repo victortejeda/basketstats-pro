@@ -250,37 +250,42 @@ function parseSmartFilter(text) {
 
     if (!text) return filters;
 
+    let remaining = text;
+
     // Detect Leagues
     const leagueKeywords = ["nba", "euroliga", "acb", "bsl", "vtb", "lnb"];
     leagueKeywords.forEach(l => {
-        if (text.toLowerCase().includes(l)) {
+        const regex = new RegExp(l, "gi");
+        if (regex.test(remaining)) {
             filters.leagues.push(l.toUpperCase());
+            remaining = remaining.replace(regex, "");
         }
     });
 
     // Detect Positions
     const posKeywords = ["base", "escolta", "alero", "ala-pívot", "pívot", "pivot"];
     posKeywords.forEach(p => {
-        if (text.toLowerCase().includes(p)) {
+        const regex = new RegExp(p, "gi");
+        if (regex.test(remaining)) {
             filters.positions.push(p === "pivot" ? "Pívot" : p.charAt(0).toUpperCase() + p.slice(1));
+            remaining = remaining.replace(regex, "");
         }
     });
 
     // Detect Ranges: (pts|reb|ast) (>|<|=) (\d+)
     const rangeRegex = /(pts|reb|ast)\s*([><=])\s*(\d+(\.\d+)?)/gi;
     let match;
-    let textToSearch = text;
     while ((match = rangeRegex.exec(text)) !== null) {
         filters.ranges.push({
             stat: match[1].toLowerCase(),
             op: match[2],
             val: parseFloat(match[3])
         });
-        textToSearch = textToSearch.replace(match[0], "");
+        remaining = remaining.replace(match[0], "");
     }
 
     // Remaining text is the name/team query
-    filters.query = textToSearch.trim();
+    filters.query = remaining.trim();
     
     return filters;
 }
